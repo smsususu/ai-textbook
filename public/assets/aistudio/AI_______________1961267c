@@ -1,0 +1,312 @@
+﻿プログラミングが苦手な一般成人向け「AI活用の基礎カリキュラム」設計調査報告
+プログラミングが苦手な一般の成人がAIを実務や生活で安全かつ安定して使いこなすための基礎カリキュラムは、「AIの仕組み（LLM・トークン・コンテキスト・ハルシネーション）」「プロンプト設計」「情報の検証方法」「著作権・プライバシー等のリスク」の4項目を最優先の必須科目として最初に配置し、その後に「ファイル形式の使い分け」「クラウドとサーバーの境界理解」「API」「APIキーと鍵の安全」「自動化（承認設計を含む）」の5項目を第2段階の応用基礎として学ぶ設計が最も妥当です1。一方で、「データベース（SQLやDB設計）」「ターミナル（CLI操作）」「ドメインとDNS」の3項目は、本調査で確認したGoogle・Microsoft・Anthropic・OpenAI・UNESCO・経済産業省/IPAの非技術者向け基礎教材・指針では必須項目として扱われておらず1、一般利用者には原則不要です（ただし実務上の代替知識として「フォルダ・共有権限の整理」と「偽サイトを見抜くURLの確認」は扱います4）。
+この設計は、すでに制作中の「GitHubとCloudflareの基礎を学ぶ教科書サイト」と役割分担するうえでも合理的です。一般の学習者はまずコードを書かずに第1〜3回の必須領域だけで完結した実用力を身につけ、そのうえで「AIに作らせたWebページやツールを公開したい」と希望する人だけが、第6回以降の「APIキーと環境変数・Cloudflare Secrets」を橋渡しとしてGitHub・Cloudflare編へ進む構成にすることで、初期学習者の挫折を防げます5。
+項目別の必要性・効果・優先度・実践課題
+候補として挙げられた12項目について、対象読者（AIチャットは使えるがプログラミングは苦手な一般成人）の視点から「なぜ必要か」「できると増えること」「優先度」「30分以内・プログラミングなしの実践課題」を整理しました。優先度は、ご要望の3区分（最初に必須／後回しでよい／一般ユーザーには不要）で分類しています。
+
+
+項目
+	なぜ必要か
+	できると増えること
+	優先度
+	実践課題（30分以内・プログラミングなし）
+	AIの仕組み（LLM・トークン・コンテキスト・ハルシネーション）
+	確率的な次トークン予測という仕組みを知らないと、会話後半の指示忘れや自信満々な誤答の原因が分からず、過信や挫折につながるため6。
+	作業机（コンテキストウィンドウ）が溢れる前に話題ごとにスレッドを分けたり、長文を分割入力したりして安定した回答を引き出せる16。
+	最初に必須
+	同じ意味の日本語と英語の文章を用意し、文字数とAIの処理単位（トークン）の違いや、長文の途中に混ぜた指示が長い会話のどこで抜け落ちるかを実験して記録する（20分）16。
+	プロンプト設計
+	AIは曖昧な依頼を都合よく補完してしまうため、背景・役割・手順・出力形式を明示する型がないと望む結果が再現できないため2。
+	修正の往復回数が減り、メール・要約・企画案などの下書きを1〜2回の対話で実用レベルに整えられるようになる14。
+	最初に必須
+	GoogleのCRAFT法（文脈・役割・依頼・形式・例示）または<指示><資料>のXML風タグを使い、手持ちのメモから案内文を作るプロンプトを改善前後で比較する（25分）14。
+	情報の検証方法
+	AIは流暢でもっともらしい誤りや偏向を出力し、AI検出ツールも完全ではないため、人間側が外部情報で真偽を確かめる手順が不可欠なため2。
+	事実誤認による信用失墜や誤情報の拡散を防ぎ、AIを「答えを鵜呑みにする相手」から「検証して使う下書き役」に変えられる21。
+	最初に必須
+	AIに専門外の制度や歴史的出来事を説明させ、同じAIに聞き直すのではなく別タブ検索（Lateral Reading）で公的機関サイト等の一次情報と3箇所照合して誤りを赤入れする（25分）20。
+	著作権・プライバシー等のリスク
+	個人向けプランは初期設定で入力が学習に使われる場合があり、著作権侵害（類似性＋依拠性）や個人情報・機密流出を招く恐れがあるため4。
+	「入力してよい情報／だめな情報」を即座に仕分け、オプトアウト設定・一時チャット・伏せ字運用で業務にも安心して使えるようになる4。
+	最初に必須
+	利用中AIの設定画面でモデル学習のオプトアウトとメモリ設定を確認・切替し、架空の顧客相談文から個人を特定できる情報を伏せた「AI入力用匿名データ」を作成する（20分）24。
+	ファイル形式（html/md/json/csv/png等）
+	AIや周辺ツールは形式ごとに読み取り方が異なり、複雑な装飾のあるExcel等は読解が崩れやすく、用途に応じた形式選択が精度を左右するため28。
+	「AIが資料を正しく読めない」トラブルが減り、NotebookLMやデータ分析機能、構造化出力に適した形式で資料を渡せる29。
+	後回しでよい（応用基礎）
+	同じ表や文章を「装飾や結合セルを含むファイル」と「CSVまたはMarkdown（.md）」で用意し、AIチャットやNotebookLMに読み込ませて要約・集計精度の差を比較する（25分）29。
+	クラウドとサーバー
+	自分のPC内ではなく外部事業者のサーバーへ送信・保存される構造を知らないと、情報漏洩経路や契約ごとの安全差を理解できないため4。
+	無料Webチャット・法人向けワークスペース・API経由の違いや、なぜブラウザ側に秘密情報を置いてはいけないかの境界が分かる4。
+	後回しでよい（応用基礎）
+	自分が使う主要AIサービス（ChatGPT・Claude・Gemini等）について、学習利用の有無・会話の保存扱い・法人版との違いを公式ヘルプで確認し、1枚の比較メモにまとめる（25分）19。
+	API
+	チャット画面の手動コピペから一歩進み、他サービス連携や「契約・課金・データ学習ルールがチャット版と異なる理由」を理解するため25。
+	Google DriveやNotionとの連携機能（Apps/Connectors）やノーコードツールが裏側で何をしているか分かり、安全に連携先を選べる11。
+	後回しでよい（応用基礎）
+	AIサービスの「接続済みアプリ（Apps/Connectors）」設定画面を開き、接続時にどの権限（読み取りのみか、作成・更新も含むか）が求められるかを確認して整理する（20分）11。
+	APIキーと鍵の安全
+	外部ツール連携やGitHub＋CloudflareでのAI生成アプリ公開時にAPIキーを扱う場合があり、漏洩すると第三者に高額課金される重大リスクがあるため5。
+	「コードやGitHubに直書きしない」「強制利用上限（Hard Spend Limit）を設ける」「漏洩時の即時再発行手順」などの安全策が守れる5。
+	後回しでよい（公開前は必須）
+	OpenAI等の「APIキー安全管理の公式ガイド」を確認し、「画面上のHTMLに書くと何が起きるか」「通知アラートと強制利用上限の違い」をチェックシートにまとめる（20分）5。
+	自動化（ワークフロー・エージェント）
+	AIが自律的に動くほど便利になる一方、誤送信・誤削除やプロンプトインジェクションの被害も拡大するため、人間の承認設計が要るため2。
+	定型業務のワークフロー化（定型手順＋外部参照）を安全に組み立て、AIに任せる工程と人が確認・承認する工程を切り分けられる2。
+	後回しでよい（応用基礎）
+	自分の週次作業を1つ選び、「AIに下書きさせる工程」「人の承認を必須にする工程（送信・確定）」「記録を残す工程」の3段階に紙やメモ上で分解する（25分）2。
+	データベース（一般向けには「データの整理と権限」）
+	SQLやDB設計は一般ユーザーに不要だが、AI連携（RAGやDrive同期）ではフォルダ整理とアクセス権設定が回答品質と漏洩防止に直結するため4。
+	共有ドライブやNotionの権限を整理し、「AIが最新資料だけを参照し、権限外の情報を見せない」運用ができるようになる4。
+	一般ユーザーには不要（「フォルダ・権限整理」で代替）
+	自分のGoogle Driveやクラウドフォルダを点検し、「AI連携してよい公開・共有用フォルダ」と「個人情報や原本を隔離するフォルダ」に仕分ける（25分）4。
+	ターミナル（CLI）
+	日常のAIチャットやノーコード連携では使う場面がなく、非技術者向けの公式AIリテラシーカリキュラムにも含まれないため1。
+	（Web開発・運用へ進む場合のみ）環境変数の設定やWranglerによるCloudflareデプロイ、CLI型AIツールを扱えるようになる7。
+	一般ユーザーには不要（GitHub/Cloudflare発展編のみ）
+	原則スキップ。興味がある場合のみ、Cloudflare管理画面（GUI）での環境変数入力と公式ドキュメント上のコマンド表記を見比べ、「同じ設定を文字で指示している」と確認する（15分）13。
+	ドメインとDNS
+	AI活用そのものには不要であり、一般向けAIリテラシー教材でも扱われないため（Web公開を学ぶ場合のみCloudflare側で扱えばよい）1。
+	（Web公開を行う場合のみ）独自ドメインで自作ツールを公開でき、消費者視点ではURLから公式・偽サイトを見抜く目が養われる10。
+	一般ユーザーには不要（Web公開側で学習／URL判別のみ必須）
+	DNS設定は扱わず、情報検証の一部として検索結果3件を開き、「公式ドメインか、似た名称の偽サイト・広告ドメインか」を見分ける練習をする（15分）10。
+	公式・一次情報に基づく裏付けと「つまずきやすい誤解」
+主要AI企業や大学・公的機関のカリキュラムを比較すると、共通して「プログラミングやモデル開発」と「すべての人が学ぶべきAIリテラシー」を明確に切り分けています6。たとえばヘルシンキ大学は、コードを書かずに概念を学ぶ入門講座「Elements of AI」とPythonを使う続編「Building AI」を分離しており41、日本の経済産業省・IPA「デジタルスキル標準 ver.2.0（2026年4月改訂）」も、全ビジネスパーソン向けの「DXリテラシー標準（23項目）」と専門職向けの「DX推進スキル標準」で領域を分けています37。
+
+
+提供機関
+	公式教材・ガイドライン
+	主な対象
+	中核として扱われる項目
+	技術・コードの位置づけ
+	Google
+	Google AI Essentials / AI Literacy1
+	非技術職を含む一般実務者・教育関係者1
+	AIと生成AIの違い、プロンプト設計（CRAFT法）、ハルシネーション・迎合（Sycophancy）・バイアス、責任ある利用（AI Safety Light）14
+	コード不要。GeminiやNotebookLMなど日常ツールの実践に限定1
+	Microsoft
+	Introduction to AI Literacy（Microsoft Learn）6
+	教育者・一般学習者6
+	非擬人化メンタルモデル、適用可否の判断、検証・プライバシー・透明性・説明責任、継続的な振り返り6
+	基礎パスはコード不要。開発者向け演習（Generative AI for Beginners等）は別途分離6
+	Anthropic
+	AI Fluency: Framework & Foundations / Claude 1017
+	一般ビジネスパーソン・学生・教育者7
+	4Dフレームワーク（Delegation・Description・Discernment・Diligence）、Automation/Augmentation/Agencyの使い分け2
+	基礎約4時間コースはコード不要7。Claude CodeやAPI構築は開発者向けルート7
+	OpenAI
+	OpenAI Academy / Help Center3
+	一般・ビジネス利用者3
+	プロンプト基礎、反復ワークフロー化、エージェントへの指示出しと出力確認、トークン上限、学習オプトアウト設定、アプリ連携3
+	基礎・応用講座はコード不要3。APIキー安全管理やStructured Outputsは開発者ドキュメント側5
+	UNESCO / 大学
+	AI Competency Framework / Elements of AI8
+	市民・学生・教員8
+	人間中心の考え方、AI倫理、基礎メカニズムの概念理解、社会・ガバナンスへの影響8
+	入門段階はコード不要。実装・Python演習は続編・上級段階へ分離8
+	日本の省庁・公的機関
+	AI事業者ガイドライン（第1.2版・2026年3月）／DXリテラシー標準／文化庁・文科省指針37
+	事業者・一般利用者・学校現場33
+	入力情報区分、規約遵守、ハルシネーション確認、自動化バイアス対策、著作権（類似性・依拠性）、データ整備とリスク評価19
+	リテラシー標準は基礎知識のみ。DB設計やクラウド構築はDX推進スキル標準へ分離42
+	一般成人がAI活用でつまずく最大の原因は操作手順の難しさではなく、ツールに対する誤った思い込みにあります6。以下に、全12候補の「つまずきやすい誤解」と一次情報に基づく正誤の境界を整理します。
+最初に必須の4項目における誤解
+AIの仕組み（LLM・トークン・コンテキスト・ハルシネーション）では、「AIは人間のように意味を理解して記憶をずっと保持し、質問に対してデータベースから事実を検索して答えている」という誤解が典型です6。OpenAIの研究責任者が解説している通り、現代のLLMは膨大なデータから「次のトークンを確率的に予測する仕組み」を土台としており15、文章を文字数ではなく「トークン」単位で処理します16。長い会話で最初の指示を忘れたように見えるのはAIの不調ではなく、入力・資料・出力のすべてが入る作業領域「コンテキストウィンドウ」が満杯になり、古い内容が見えなくなる構造的制約です16。また、Googleのカリキュラムが挙げるハルシネーションや迎合（Sycophancy：利用者の誘導に合わせて誤りを肯定してしまう現象）も確率的生成に起因するため14、Anthropicの4Dフレームワークが強調する「流暢で自信満々な文章は正しさの証拠にならない」という前提が不可欠です2。
+プロンプト設計では、「魔法の呪文のような完璧なプロンプトを1回で入力すれば理想の答えが出る」という誤解が多く見られます2。AnthropicやGoogleの公式ガイドでは、プロンプト設計は1回限りの入力ではなく「目的・形式・手順を伝え、出力を評価して修正する反復ループ（Description-Discernment loop）」と位置づけられています2。また、長い背景資料と命令文を区切りなく混ぜて入力するとAIが境界を誤認しやすいため、技術解説でも引用されているAnthropic公式の推奨通りに<資料>のようなXMLタグやMarkdown見出しで「指示」と「素材」を分離する習慣が効果的です18。
+情報の検証方法では、「出力が怪しいときは同じAIチャット内で『本当に正しいですか？』と聞き直せば検証できる」「AI判定ツールを使えばフェイクを見抜ける」という誤解が危険です20。スタンフォード大学発のDigital Inquiry Group（DIG）が研究・普及している「Lateral Reading（横読み検証）」では、プロのファクトチェッカーは一つの画面内にとどまらず、別タブを開いて「誰が発信しているか」「独立した一次情報や信頼できる報道は何と言っているか」を外側から照合することで、短時間で精度の高い検証を行うことが報告されています20。画像に関してもAI検出ツールは誤判定があり得るため、画像の逆検索や制作来歴を記録するContent Credentials（C2PA）の確認とあわせて文脈を辿る方法が推奨されています20。文部科学省の会議でも、AIに頼りすぎて自分で考え確かめる過程が失われる「認知的オフロード」への懸念が議論対象になっています22。
+著作権・プライバシー等のリスクでは、2つの重大な誤解があります。第一に、文化庁が明記している「AI生成物に著作物性（自分の著作権）があるか」と「既存の著作物の著作権を侵害しないか」の混同です26。AIが生成した文章や画像であっても、既存作品との「類似性」と「依拠性（既存作品を知ったうえで利用した関係、たとえばプロンプトに作品名等を入れるなど）」の双方が認められれば著作権侵害になり得るため、公開前の類似性確認と、依拠性がないことを説明できるようプロンプト等の生成過程を残す配慮が推奨されています26。第二に、「設定で学習オプトアウトをオフにすれば、個人情報や機密情報を入れても完全に安全になる」という誤解です4。OpenAI公式ヘルプにある通り、個人向けプラン（Free・Plus・Pro）は初期状態で学習利用がオンであり（Business・Enterprise・Eduは初期状態で学習に使われません）24、実務解説でも指摘されているように、オフにしても回答に高評価・低評価（👍👎）を送った会話が改善に使われる例外や、アカウントの「メモリ機能」に情報が残る仕様があるため、そもそも秘密情報や個人情報を伏せ字にする運用と組み合わせる必要があります4。
+後回しでよい応用基礎5項目における誤解
+ファイル形式（html/md/json/csv/png等）では、「人間が見てきれいなExcelファイルなら、AIもそのまま正確に読めるはず」という誤解が頻発します30。NTTデータ技術ブログの検証解説が示すように、ChatGPTはExcel（.xlsx）を内部でPythonによる表データ解釈に回すため、複雑なレイアウトや埋め込み画像があると読解を誤りやすい一方、レイアウトを含む文書はPDF化すると読めるようになる場合があり30、純粋な表データはCSV、AIへのテキスト指示やNotebookLM等の資料はMarkdown（.md）やTXT、システム連携や構造化出力はJSONと使い分けることで精度が安定します28。なおNotebookLM（Gemini Notebook）の公式対応形式はPDF・Word・Markdown・CSV・画像（PNG等）・音声などであり29、JSON自体は主にAPI連携や構造化出力（Structured Outputs）の場面で登場します31。
+クラウドとサーバーでは、「手元のパソコンやブラウザの中だけでAIが動いている」「RAG（社内文書検索）はモデルに学習させていないから情報漏洩しない」という誤解があります4。実際には外部クラウドサーバー上で計算と一時保存が行われており、個人契約か法人契約かによって保護条件が異なります4。またRAGであっても、参照元のアクセス権限設定が広すぎれば本来見せてはいけない情報が回答に現れるほか、外部文書に悪意ある命令を混ぜてAIを操るプロンプトインジェクションのリスクも残ります4。
+APIおよびAPIキーと鍵の安全では、「ChatGPT Plus等を契約していればAPIも追加料金なしで使える」「APIキーは自分しか見ない非公開リポジトリやWebページのコードに書いても大丈夫」「課金通知メール（アラート）を設定すれば請求は止まる」という誤解が極めて危険です5。実際にはWebチャットとAPIは契約・課金体系（トークン単位の従量課金）も学習設定の初期値（APIは原則として学習に不使用）も別枠です25。OpenAIの公式ベストプラクティスおよびCloudflareの開発者ドキュメントは、ブラウザやモバイルアプリなどクライアント側やGitリポジトリにAPIキーを絶対に含めないこと、環境変数やプラットフォームの暗号化Secrets（Cloudflareのwrangler secret put等）を使うこと、そして通知だけでなく通信そのものを停止させる「強制利用上限（Hard Spend Limit）」を設定することを求めています5。
+自動化（ワークフロー・エージェント）では、「人間が一切確認せず全自動にするほど高度なAI活用だ」という誤解に陥りがちです2。AnthropicはAIとの協働を「Automation（単発定型作業の実行）」「Augmentation（人間が会話に入り思考を拡張する協働）」「Agency（自律的な連続処理の委任）」に整理し、自律度が高いほど事前設計と検証の負担が増すため、実務の多くは人間がループに残るAugmentationが中心になると位置づけています2。総務省・経済産業省の「AI事業者ガイドライン（第1.2版・2026年3月公表）」でも、自律的に行動するAIエージェントの利用に際しては、権限の最小化、重大な影響がある操作への人間の判断の介在、定期的な操作ログの確認が留意事項として挙げられています4。
+一般ユーザーには不要な3項目における誤解
+データベースでは、「AIに自分の資料を探させるにはデータベースやSQLを学ぶ必要がある」という誤解がありますが、一般利用者がSQLを学ぶ必要はありません42。実際に必要なのは、Google DriveやNotionをAIに接続した際に「誰がどこまで閲覧できるか」「機密の原本を同じフォルダに混ぜていないか」を管理するフォルダ・アクセス権の整理力です4。
+ターミナルでは、「AI活用を進めるには黒い画面（コマンドライン）を覚えなければならない」という誤解がありますが、一般向けの公式AI基礎教材はブラウザ等のGUI操作を前提としており、CLI操作は含まれません1。コマンド入力は、CloudflareのWrangler等を使ってWebアプリをデプロイしたい開発志向の読者向けの選択項目に留めるのが適切です7。
+ドメインとDNSでは、「AIを使うだけでも独自ドメインやDNS設定の知識が必要」という誤解と、反対に「Webの専門知識がないからURLは見なくてよい」という誤解の両方があります。DNSレコードの設定自体はWeb公開を学ぶ際にCloudflare側の教材で扱えば十分ですが、一般ユーザーにとっても情報検証（Lateral Reading）の一環として「URLのドメインを見て公式サイトか偽サイト・広告かを見分ける」力は欠かせません10。
+挫折しない学習順序と推奨カリキュラム案
+プログラミングが苦手な大人が挫折する最大の理由は、「AIがなぜ忘れるのか・なぜ嘘をつくのか」という土台がないまま、いきなり高度なプロンプト術やAPI・自動化・環境構築に踏み込んでしまう点にあります。そのため学習順序は、（1）AIの特性と限界の理解 → （2）伝え方と疑い方の習得 → （3）守りのルール（プライバシー・著作権） → （4）ファイル形式とクラウド資料の整理 → （5）外部連携と安全な自動化 → （6）Web公開・APIキーの安全（GitHub/Cloudflare教材への橋渡し）という階段状に設計すべきです1。
+最も重要な設計原則は、「最初に必須のもの（第1〜3回）」を修了した時点で、日常業務や生活でのAI活用として独立した価値が完結する状態をつくることです。「後回しでよいもの（第4〜6回）」は資料分析やワークフロー連携を行いたい人向け、「一般ユーザーには不要なもの（選択A・B）」はWebサイト公開や開発に挑戦したい人向けと明確にラベル分けすることで、学習者が自分の目的に応じて無理なく到達点を決められます。
+推奨カリキュラム案（全6回＋選択式2回）
+1回あたり30〜60分（概念解説15分＋ノーコード実践課題20〜30分）を想定したカリキュラム構成です。
+
+
+回数
+	テーマ
+	扱う主な項目
+	学習区分
+	到達ゴール（できるようになること）
+	第1回
+	AIの正体と「忘れる・嘘をつく」仕組み
+	AIの仕組み（LLM・トークン・コンテキスト・ハルシネーション）14
+	最初に必須
+	AIを人間に見立てず「確率的な予測機」と捉え、作業机（コンテキスト）に応じたスレッド分割ができる6。
+	第2回
+	思い通りに動かす対話の型と検証術
+	プロンプト設計、情報の検証方法（Lateral Reading）2
+	最初に必須
+	役割・形式・タグ区切りで下書きの質を上げ、AIの回答を別タブの一次情報で裏取りできる14。
+	第3回
+	仕事と生活を守る設定・権利・入力ルール
+	著作権・プライバシー等のリスク（オプトアウト・類似性と依拠性）4
+	最初に必須
+	学習オフ設定や一時チャットを使い分け、個人情報・機密情報・著作権侵害リスクを回避できる4。
+	第4回
+	AIが「ちゃんと読める」資料の作り方と整理
+	ファイル形式（md/csv/pdf/png等）、フォルダ整理とアクセス権（DB代替）4
+	後回しでよい（応用基礎）
+	用途別にCSV・PDF・Markdownを使い分け、共有範囲を絞ったDriveやNotebookLM運用ができる11。
+	第5回
+	外部アプリ連携と「安全な自動化」の設計
+	APIの概念、自動化（Augmentationと人間の承認位置）2
+	後回しでよい（応用基礎）
+	アプリ連携の権限範囲とチャット版との違いを理解し、人の承認とログ確認を挟む業務フローを設計できる2。
+	第6回
+	Web公開・AI組み込みの安全ルール（橋渡し編）
+	クラウドとサーバーの境界、APIキーと鍵の安全5
+	後回しでよい（公開前は必須）
+	APIキーを画面側コードやGitHubに書かない理由、強制利用上限（Hard Spend Limit）、環境変数の役割が分かる5。
+	選択A
+	自作サイト公開のためのWeb基盤（既存教材へ接続）
+	Cloudflare Secrets、ドメインとDNS、GitHub連携12
+	一般ユーザーには不要（Web公開希望者のみ）
+	既存サイトのGitHub・Cloudflare教科書へ進み、Secretsを用いて安全にAI連携ページを公開できる12。
+	選択B
+	AI開発ツールを深く使うための基礎（発展編）
+	ターミナル（CLI基礎）、JSON / JSON Schema（構造化出力・DB基礎）7
+	一般ユーザーには不要（開発志向者のみ）
+	CLIや構造化出力の意味を理解し、開発者向け講座や本格的なカスタマイズへ進める7。
+	出典・一次情報リンク一覧
+1. 主要AI企業の公式カリキュラム・技術ドキュメント
+* Google「Google AI Essentials（Coursera公式講座ページ）」: https://www.coursera.org/specializations/ai-essentials-google1
+* Google「AI Essentials Curriculum（公開カリキュラムPDF）」: https://storage.googleapis.com/course-assets-public/ai-essentials/AI%20Essentials%20Curriculum-v101025.pdf14
+* Google「Google AI Literacy」: https://ai.google/literacy/46
+* Google「Supported source types in Gemini Notebook（公式ヘルプ）」: https://support.google.com/gemininotebook/answer/16215270?hl=en&co=GENIE.Platform%3DDesktop29
+* Google「NotebookLM adds Deep Research, Docx, Sheets and more（公式ブログ）」: https://blog.google/innovation-and-ai/models-and-research/google-labs/notebooklm-deep-research-file-types/69
+* Microsoft「Introduction to AI Literacy（Microsoft Learn）」: https://learn.microsoft.com/en-us/training/paths/introduction-ai-literacy/6
+* Microsoft「Microsoft Learn Labs（Generative AI for Beginners等）」: https://learn.microsoft.com/it-it/labs/47
+* Anthropic「AI Fluency for Educators（Coursera講座ページ）」: https://www.coursera.org/learn/ai-fluency-for-educators49
+* Anthropic「The AI Fluency Learning Series（公式ニュース）」: https://www.anthropic.com/news/anthropic-teach-for-all50
+* Anthropic「Effective context engineering for AI agents（公式技術解説）」: https://www.anthropic.com/research/effective-context-engineering-for-ai-agents70
+* Anthropic「Agent Skills Best Practices（Claude Docs）」: https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices71
+* OpenAI「OpenAI Academy（日本語公式ページ）」: https://openai.com/ja-JP/academy/3
+* OpenAI「Data controls in ChatGPT（公式ヘルプ）」: https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt24
+* OpenAI「How your data is used to improve model performance（公式ヘルプ）」: https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance72
+* OpenAI「Best practices for API key safety（公式ヘルプ）」: https://help.openai.com/en/articles/5112595-best-practices-for-api-key-safety5
+* OpenAI「Production best practices（Developers Docs）」: https://developers.openai.com/api/docs/guides/production-best-practices36
+* OpenAI「Structured Outputs（Developers Docs）」: https://developers.openai.com/api/docs/guides/structured-outputs31
+* OpenAI「Connected apps in ChatGPT（公式ヘルプ）」: https://help.openai.com/en/articles/11487775-connected-apps-in-chatgpt34
+* OpenAI「ChatGPT 連携アプリ コレクション（日本語公式ヘルプ）」: https://help.openai.com/ja-jp/collections/12923329-connected-apps73
+* OpenAI「Data analysis with ChatGPT（ビジネス向け解説・公式ヘルプ）」: https://openai.com/ja-JP/business/solutions/data-analysis/74 / https://help.openai.com/en/articles/9213685-extracting-insights-with-chatgpt-data-analysis32
+* Cloudflare「System environment variables（Workers Docs）」: https://developers.cloudflare.com/workers/wrangler/system-environment-variables/38
+* Cloudflare「Integrations & APIs / Wrangler Secrets（Workers Docs）」: https://developers.cloudflare.com/workers/configuration/integrations/apis/13
+* Cloudflare「Bindings（Workers Docs）」: https://developers.cloudflare.com/workers/runtime-apis/bindings/75
+2. 公的機関・大学・研究教育機関の資料
+* UNESCO「AI competency framework for students」: https://www.unesco.org/en/articles/ai-competency-framework-students8
+* UNESCO「AI competency framework for teachers」: https://www.unesco.org/en/articles/ai-competency-framework-teachers54
+* ヘルシンキ大学「Elements of AI / Building AI」: https://buildingai.elementsofai.com/55 / https://www.helsinki.fi/en/admissions-and-education/open-university/multidisciplinary-themed-modules/artificial-intelligence-collection76
+* Digital Inquiry Group「Civic Online Reasoning（Lateral Readingカリキュラム）」: https://cor.inquirygroup.org/curriculum/lessons/lateral-reading-with-fact-checking-websites/?cuid=cor-for-the-civics-classroom10
+* Stanford Report「Schools, students, education, AI, fake news and misinformation」: https://news.stanford.edu/stories/2025/05/schools-students-education-ai-fake-news-misinformation77
+* arXiv「Lateral Reading研究を含むオンライン誤情報対策レビュー」: https://arxiv.org/html/2306.07875v165
+* ジョンズ・ホプキンス大学 CMTS「Guide to Managing API Keys and Usage Limits on platform.openai.com」: https://support.cmts.jhu.edu/hc/en-us/articles/38383798293133-Guide-to-Managing-API-Keys-and-Usage-Limits-on-platform-openai-com78
+* 経済産業省「デジタルスキル標準（2026年4月改訂）」: https://www.meti.go.jp/policy/it_policy/jinzai/skill_standard/main.html37
+* IPA（情報処理推進機構）「デジタルスキル標準 ver.2.0 / DXリテラシー標準」: https://www.ipa.go.jp/jinzai/skill-standard/dss/rcu1hd000000j76k-att/dss_ver2.0.pdf62 / https://www.ipa.go.jp/jinzai/skill-standard/dss/rcu1hd000000j76k-att/sep_dss-l.pdf9
+* 総務省・経済産業省「AI事業者ガイドライン（第1.2版・2026年3月31日公表）」: https://www.soumu.go.jp/main_content/001002576.pdf33 / https://www.meti.go.jp/shingikai/mono_info_service/ai_shakai_jisso/pdf/20260331_1.pdf79 / https://www.meti.go.jp/shingikai/mono_info_service/ai_shakai_jisso/pdf/20260331_4.pdf80
+* 文化庁「AIと著作権に関する考え方について（令和6年3月15日）」: https://www.bunka.go.jp/seisaku/bunkashingikai/chosakuken/pdf/94037901_01.pdf56
+* 文化庁「AIと著作権に関するチェックリスト＆ガイダンス」: https://www.bunka.go.jp/seisaku/bunkashingikai/chosakuken/workingteam/r06_02/pdf/94150601_07.pdf26 / https://www.bunka.go.jp/seisaku/chosakuken/pdf/94097701_02.pdf81
+* 文部科学省「初等中等教育段階における生成AIの利活用に関するガイドライン（Ver.2.0）」: https://www.mext.go.jp/a_menu/other/mext_02412.html82 / https://www.mext.go.jp/content/20250808-mext_kyoiku01-000042806_2.pdf61
+* デジタル庁「標準ガイドライン（生成AIの適切な利用 / DS-920）」: https://www.digital.go.jp/resources/standard_guidelines83 / https://www.soumu.go.jp/main_content/001007268.pdf84
+3. 補助として参照した講座要約・実務解説・報道
+* Anthropic Academy / AI Fluency 4Dフレームワーク解説（Class Central / Termdock / The Testing Academy）: https://www.classcentral.com/course/anthropic-academy-teaching-ai-fluency-53616948 / https://www.termdock.com/en/blog/anthropic-academy-claude-courses-guide7 / https://app.thetestingacademy.com/ai/ai-fluency-1012
+* OpenAI Perplexity指標に関する報道（Free Press Journal / Hindustan Times）: https://www.freepressjournal.in/tech/openai-calls-for-common-ai-safety-limits-warns-of-major-breakthroughs-by-202715 / https://www.hindustantimes.com/india-news/openai-reveals-internal-pretraining-metrics-wants-an-ai-speed-limit-101795411517275.html63
+* トークンとコンテキストウィンドウ概念解説（JDH Wilkins）: https://www.jdhwilkins.com/tokens-and-context-windows-what-they-are-and-why-they-matter/16
+* 環境変数とSecrets管理解説（VibeCoder Blog）: https://blog.vibecoder.me/environment-variables-production-managing-secrets12
+* XMLタグ・Markdown構造化解説（Zenn / note）: https://zenn.dev/yun_bow/articles/a339e1d31a4c4328 / https://note.com/brain_lab_hub/n/n2ab3066d3f5218
+* ChatGPTファイル読込・オプトアウト・コネクタ実務解説（NTTデータ技術ブログ / Fyve / Coplus / DirectCloud）: https://zenn.dev/nttdata_tech/articles/ee4212afe2689f30 / https://fyve.co.jp/ai-advisor/articles/chatgpt-opt-out-model-training25 / https://coplus-one.jp/chatgpt-connector/11 / https://directcloud.jp/contents/ai_usage_guideline/4
+* Lateral ReadingとC2PA授業設計解説（Teacher Friendly / Sigma Browser）: https://teacherfriendly.com/articles/spotting-ai-images-and-misinformation/20 / https://www.sigmabrowser.com/blog/what-is-lateral-reading23
+* 文科省ガイドラインVer.2.1改定検討解説（ElephanCube）: https://www.elephancube.co.jp/2026/07/school-genai-guideline/59
+引用文献
+1. Google AI Essentials Specialization - Coursera, https://www.coursera.org/specializations/ai-essentials-google
+2. Anthropic's AI Fluency - the 4D Framework - The Testing Academy, https://app.thetestingacademy.com/ai/ai-fluency-101
+3. OpenAI Academy, https://openai.com/ja-JP/academy/
+4. AI利用ガイドラインとは？国の指針と生成AIの社内ルールの作り方, https://directcloud.jp/contents/ai_usage_guideline/
+5. Best practices for API key safety | OpenAI Help Center, https://help.openai.com/en/articles/5112595-best-practices-for-api-key-safety
+6. Introduction to AI Literacy - Training | Microsoft Learn, https://learn.microsoft.com/en-us/training/paths/introduction-ai-literacy/
+7. Anthropic Claude Academy Guide: Free Courses and Learning Paths, https://www.termdock.com/en/blog/anthropic-academy-claude-courses-guide
+8. AI competency framework for students - UNESCO, https://www.unesco.org/en/articles/ai-competency-framework-students
+9. デジタルスキル標準 DSS-L 分冊版 - IPA, https://www.ipa.go.jp/jinzai/skill-standard/dss/rcu1hd000000j76k-att/sep_dss-l.pdf
+10. Lateral Reading with Fact-Checking Websites | COR, https://cor.inquirygroup.org/curriculum/lessons/lateral-reading-with-fact-checking-websites/?cuid=cor-for-the-civics-classroom
+11. ChatGPTのコネクタとは？社内データをつなぐ前の設定と権限, https://coplus-one.jp/chatgpt-connector/
+12. Environment Variables in Production and How to Manage Them Safely, https://blog.vibecoder.me/environment-variables-production-managing-secrets
+13. APIs · Cloudflare Workers docs, https://developers.cloudflare.com/workers/configuration/integrations/apis/
+14. AI Essentials Curriculum - Googleapis.com, https://storage.googleapis.com/course-assets-public/ai-essentials/AI%20Essentials%20Curriculum-v101025.pdf
+15. OpenAI Calls For Common AI Safety Limits, Warns Of Major Breakthroughs By 2027, https://www.freepressjournal.in/tech/openai-calls-for-common-ai-safety-limits-warns-of-major-breakthroughs-by-2027
+16. What Are Tokens and Context Windows in AI? | Jdhwilkins, https://www.jdhwilkins.com/tokens-and-context-windows-what-they-are-and-why-they-matter/
+17. What are tokens? How AI reads text | Day 10/30 | English - YouTube, https://www.youtube.com/shorts/jFQlYZTs0DA
+18. AIに「正確に伝える」技術：プロンプトをXML形式で書くと何が, https://note.com/brain_lab_hub/n/n2ab3066d3f52
+19. 総務省・経産省のAI事業者ガイドライン｜会社が守る7項目, https://coplus-one.jp/ai-jigyosha-guideline/
+20. Spotting AI-Made Images and Misinformation With Students, https://teacherfriendly.com/articles/spotting-ai-images-and-misinformation/
+21. AI Fact-Check Studios: Teaching Students to Challenge Machine, https://www.teachmaverick.com/ai-fact-check-studios/
+22. 文科省の生成AIガイドラインが「Ver.2.1」へ。学校事務の注目点は, https://note.com/sae_hiraoka/n/n3d75ba0abf6e
+23. What Is Lateral Reading? Definition, Examples, and How It Works, https://www.sigmabrowser.com/blog/what-is-lateral-reading
+24. Data controls in ChatGPT | OpenAI Help Center, https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt
+25. ChatGPTに学習させない設定｜手順とプラン別の違い - Fyve, https://fyve.co.jp/ai-advisor/articles/chatgpt-opt-out-model-training
+26. AIと著作権に関する チェックリスト＆ガイダンス - 文化庁, https://www.bunka.go.jp/seisaku/bunkashingikai/chosakuken/workingteam/r06_02/pdf/94150601_07.pdf
+27. ChatGPTに学習させない設定方法｜オプトアウトの手順と例外, https://cg-method.com/ai/chatgpt-opt-out-training/
+28. なぜAnthropicはプロンプトにXMLタグを推奨するのか - Zenn, https://zenn.dev/yun_bow/articles/a339e1d31a4c43
+29. Add or discover new sources for your notebook - Computer - Gemini, https://support.google.com/gemininotebook/answer/16215270?hl=en&co=GENIE.Platform%3DDesktop
+30. ChatGPTに“正しく読ませる”ためのファイル活用ガイド - Zenn, https://zenn.dev/nttdata_tech/articles/ee4212afe2689f
+31. Structured model outputs | OpenAI API, https://developers.openai.com/api/docs/guides/structured-outputs
+32. Extracting Insights with ChatGPT Data Analysis | OpenAI Help Center, https://help.openai.com/en/articles/9213685-extracting-insights-with-chatgpt-data-analysis
+33. AI 事業者ガイドライン - 総務省, https://www.soumu.go.jp/main_content/001002576.pdf
+34. Connected apps in ChatGPT | OpenAI Help Center, https://help.openai.com/en/articles/11487775-connected-apps-in-chatgpt
+35. ChatGPTの「コネクター機能」とは？連携アプリ一覧と活用事例を, https://ensou.app/blog/chatgpt-connectors-integration-guide/
+36. Production best practices | OpenAI API, https://developers.openai.com/api/docs/guides/production-best-practices
+37. デジタルスキル標準 - 経済産業省, https://www.meti.go.jp/policy/it_policy/jinzai/skill_standard/main.html
+38. System environment variables · Cloudflare Workers docs, https://developers.cloudflare.com/workers/wrangler/system-environment-variables/
+39. How to Store API Keys Securely (Without Leaks) - Amabrik, https://amabrik.com/blog/store-api-keys-securely/
+40. Google AI Essentials Course Overview | PDF - Scribd, https://www.scribd.com/document/883948139/Google-AI-Essentials
+41. AI Course for Beginners 2026: Free Path From Zero to Project, https://www.simpliaxis.com/resources/ai-course-for-beginners
+42. IPA「デジタルスキル標準 ver.2.0」全90項目との対照表を 整備, https://trends.codecamp.jp/blogs/media/news-prt-191104-13
+43. 15 Online AI Courses for High School Students - Immerse Education, https://www.immerse.education/knowledge-base/15-online-ai-courses-for-high-school-students
+44. Elementos de IA is a free, self-paced online course ... - megatek.ai, https://megatek.ai/en/course/elementos-de-ia/
+45. DX推進スキル標準とは？ver.2.0の6類型・17ロールと共通スキル, https://skilllog.jp/blog/2026/11/13/dx-skill-standard/
+46. Gain AI knowledge and literacy - Google AI, https://ai.google/literacy/
+47. Guided Technical Labs | Microsoft Learn, https://learn.microsoft.com/it-it/labs/
+48. Free Course: Teaching AI Fluency from Anthropic Academy, https://www.classcentral.com/course/anthropic-academy-teaching-ai-fluency-536169
+49. AI Fluency for Educators - Coursera, https://www.coursera.org/learn/ai-fluency-for-educators
+50. Anthropic and Teach For All train educators on AI, https://www.anthropic.com/news/anthropic-teach-for-all
+51. Mastering AI Fluency: The 4 Ds Guide | PDF - Scribd, https://www.scribd.com/document/886500694/LESSON-1
+52. AI Fluency: Framework and Foundations by Anthropic Academy, https://edzopp.in/courses/anthropic-ai-fluency-framework-and-foundations
+53. OpenAI Learning Hub：AI ガイド、チュートリアル、リソース, https://openai.com/ja-JP/business/learn/
+54. AI competency framework for teachers | UNESCO, https://www.unesco.org/en/articles/ai-competency-framework-teachers
+55. Building AI - Elements of AI, https://buildingai.elementsofai.com/
+56. AI と著作権に関する考え方について - 文化庁, https://www.bunka.go.jp/seisaku/bunkashingikai/chosakuken/pdf/94037901_01.pdf
+57. AI事業者ガイドライン （第1.2版） 概要 - 経済産業省, https://www.meti.go.jp/shingikai/mono_info_service/ai_shakai_jisso/pdf/20260331_2.pdf
+58. 学校現場における生成AIの利用について - 文部科学省, https://www.mext.go.jp/zyoukatsu/ai/
+59. 学校の生成AIガイドラインがVer2.1へ改訂検討開始, https://www.elephancube.co.jp/2026/07/school-genai-guideline/
+60. DXリテラシーとは？必要な知識・スキルや高める方法 - JAPAN AI, https://japan-ai.co.jp/media/8741/
+61. 初等中等教育段階における生成AIの 利活用に関するガイドラインの, https://www.mext.go.jp/content/20250808-mext_kyoiku01-000042806_2.pdf
+62. デジタルスキル標準 ver.2.0 - IPA, https://www.ipa.go.jp/jinzai/skill-standard/dss/rcu1hd000000j76k-att/dss_ver2.0.pdf
+63. OpenAI reveals internal pretraining metrics, wants an AI speed limit, https://www.hindustantimes.com/india-news/openai-reveals-internal-pretraining-metrics-wants-an-ai-speed-limit-101795411517275.html
+64. What Are Tokens? The Small Pieces AI Reads - Thanos Labs, https://thanoslab.com/ai-agent/what-are-tokens-ai
+65. ReadProbe: A Demo of Retrieval-Enhanced Large Language ... - arXiv, https://arxiv.org/html/2306.07875v1
+66. AI生成物の公開前チェック：類似性確認の方法とチェッカーの最新, https://www.fidx.co.jp/ai-content-prepublication-similarity-check/
+67. OpenAI API Key - Accomplish Docs, https://accomplish.ai/docs/openai
+68. AI事業者ガイドライン第1.2版とAIエージェント対応, https://jmatsuda-law.com/legal-note/2026-17-1/
+69. NotebookLM adds Deep Research and support for more source types, https://blog.google/innovation-and-ai/models-and-research/google-labs/notebooklm-deep-research-file-types/
+70. Effective context engineering for AI agents - Anthropic, https://www.anthropic.com/research/effective-context-engineering-for-ai-agents
+71. Skill authoring best practices - Claude Platform Docs, https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices
+72. How your data is used to improve model performance | OpenAI Help, https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance
+73. 連携アプリ | OpenAI Help Center, https://help.openai.com/ja-jp/collections/12923329-connected-apps
+74. データ分析のソリューション - OpenAI, https://openai.com/ja-JP/business/solutions/data-analysis/
+75. Bindings (env) - Workers - Cloudflare Developer Docs, https://developers.cloudflare.com/workers/runtime-apis/bindings/
+76. Artificial Intelligence Collection | University of Helsinki, https://www.helsinki.fi/en/admissions-and-education/open-university/multidisciplinary-themed-modules/artificial-intelligence-collection
+77. Schools should help students navigate AI and fake news, Stanford, https://news.stanford.edu/stories/2025/05/schools-students-education-ai-fake-news-misinformation
+78. Guide to Managing API Keys and Usage Limits on platform.openai, https://support.cmts.jhu.edu/hc/en-us/articles/38383798293133-Guide-to-Managing-API-Keys-and-Usage-Limits-on-platform-openai-com
+79. AI 事業者ガイドライン - 経済産業省, https://www.meti.go.jp/shingikai/mono_info_service/ai_shakai_jisso/pdf/20260331_1.pdf
+80. AI事業者ガイドライン （第1.2版） 別添（付属資料）概要, https://www.meti.go.jp/shingikai/mono_info_service/ai_shakai_jisso/pdf/20260331_4.pdf
+81. 解説・「AIと著作権に関する考え方について」 - 文化庁, https://www.bunka.go.jp/seisaku/chosakuken/pdf/94097701_02.pdf
+82. 生成AIの利用について - 文部科学省, https://www.mext.go.jp/a_menu/other/mext_02412.html
+83. デジタル社会推進標準ガイドライン - デジタル庁, https://www.digital.go.jp/resources/standard_guidelines
+84. 自治体におけるＡＩの利用に関する ワーキンググループ - 総務省, https://www.soumu.go.jp/main_content/001007268.pdf
