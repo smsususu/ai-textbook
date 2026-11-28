@@ -4,6 +4,7 @@
 @layer base {
   :root {
     --font-sans: "BIZ UDPGothic", "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+    --font-pixel: "DotGothic16", "BIZ UDPGothic", "Noto Sans JP", sans-serif;
     --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   }
 
@@ -28,6 +29,95 @@
   .font-mono {
     font-family: var(--font-mono);
   }
+}
+
+/* Graph-paper grid canvas (Light & Dark) */
+.graph-paper-bg {
+  background-color: #fbfbf9;
+  background-image:
+    linear-gradient(to right, rgba(26, 29, 36, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(26, 29, 36, 0.055) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+.dark .graph-paper-bg {
+  background-color: #12151c;
+  background-image:
+    linear-gradient(to right, rgba(235, 240, 248, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(235, 240, 248, 0.05) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+/* Hard-edged pixel heading voice */
+.font-pixel {
+  font-family: var(--font-pixel);
+  letter-spacing: 0.03em;
+}
+
+/* Crisp pixel panel & button surfaces (no blurry shadows, no gradients) */
+.pixel-box {
+  border: 2px solid #1a1d24;
+  box-shadow: 3px 3px 0 0 #1a1d24;
+}
+
+.dark .pixel-box {
+  border-color: #4b556a;
+  box-shadow: 3px 3px 0 0 #07090d;
+}
+
+.pixel-box-sm {
+  border: 1.5px solid #1a1d24;
+  box-shadow: 2px 2px 0 0 #1a1d24;
+}
+
+.dark .pixel-box-sm {
+  border-color: #3f485c;
+  box-shadow: 2px 2px 0 0 #07090d;
+}
+
+.pixel-btn {
+  border: 2px solid #1a1d24;
+  box-shadow: 2px 2px 0 0 #1a1d24;
+  transition: transform 100ms ease, box-shadow 100ms ease, background-color 120ms ease;
+}
+
+.pixel-btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 0 #1a1d24;
+}
+
+.dark .pixel-btn {
+  border-color: #5b6782;
+  box-shadow: 2px 2px 0 0 #07090d;
+}
+
+.dark .pixel-btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 0 #07090d;
+}
+
+/* Dotted pixel divider rule */
+.pixel-divider {
+  height: 2px;
+  background-image: repeating-linear-gradient(
+    to right,
+    #1a1d24 0,
+    #1a1d24 4px,
+    transparent 4px,
+    transparent 8px
+  );
+  opacity: 0.22;
+}
+
+.dark .pixel-divider {
+  background-image: repeating-linear-gradient(
+    to right,
+    #cbd5e6 0,
+    #cbd5e6 4px,
+    transparent 4px,
+    transparent 8px
+  );
+  opacity: 0.25;
 }
 
 .tabular-nums {

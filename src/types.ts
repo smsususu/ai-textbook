@@ -10,6 +10,8 @@ export interface LevelInfo {
 export interface FlowStep {
   label: string;
   sublabel?: string;
+  /** Explicit label shown alongside the downward arrow to the next step */
+  arrowLabel?: string;
   role?: 'normal' | 'navy' | 'accent' | 'safe' | 'warn';
 }
 
@@ -111,6 +113,11 @@ export interface GlossaryItem {
   oneLiner: string;
 }
 
+export interface CommonPitfall {
+  title: string;
+  body: string;
+}
+
 export interface MiniPracticePick {
   kind: 'pick';
   title: string;
@@ -151,12 +158,17 @@ export interface PromptTemplate {
   title: string;
   scene: string;
   body: string;
+  /** Concrete example showing what to put in the blanks */
+  fillExample: string;
   keyTakeaway: string;
 }
 
 export interface QuizOption {
   id: string;
   label: string;
+  /** Specific 1-line conclusion explaining why this choice is right or wrong */
+  conclusion: string;
+  /** Up to 2 lines concrete reason */
   explanation: string;
 }
 
@@ -184,9 +196,11 @@ export interface Lesson {
   durationMinutes: number;
   specialNotice?: string;
   goal: string;
-  whyUseful: string;
+  /** Split into short 1-message paragraphs */
+  whyUseful: string[];
   diagrams: LessonDiagram[];
   glossary: GlossaryItem[];
+  commonPitfall: CommonPitfall;
   miniPractice: MiniPractice;
   promptTemplate: PromptTemplate;
   quiz: QuizQuestion;

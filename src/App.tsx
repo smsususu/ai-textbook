@@ -89,16 +89,33 @@ export default function App() {
       : undefined;
 
   return (
-    <div className="min-h-[100dvh] bg-[#FAF9F6] text-[#171923] transition-colors dark:bg-[#11141B] dark:text-[#F1F3F7]">
-      {/* Top Bar: Clean 3-zone single-row header (48px mobile / 56px desktop) */}
-      <header className="sticky top-0 z-30 border-b border-[#E2E0D8] bg-[#FAF9F6]/95 backdrop-blur-sm dark:border-[#242B3B] dark:bg-[#11141B]/95">
+    <div className="min-h-[100dvh] bg-transparent text-[#1A1D24] transition-colors dark:text-[#F1F3F6]">
+      {/* Top Bar: Crisp pixel-border single-row header (48px mobile / 56px desktop) */}
+      <header className="sticky top-0 z-30 border-b-2 border-[#1A1D24] bg-[#FBFBF9] dark:border-[#4B556A] dark:bg-[#12151C]">
         <div className="mx-auto flex h-12 max-w-6xl items-center justify-between gap-2 px-3.5 sm:h-14 sm:gap-4 sm:px-6">
           <button
             type="button"
             onClick={() => navigateTo('#/')}
-            className="text-[15.5px] font-bold tracking-tight whitespace-nowrap shrink-0 text-[#1E3A5F] hover:opacity-80 sm:text-[17px] dark:text-[#EBF2FB]"
+            className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap text-[#1A1D24] hover:opacity-80 dark:text-[#F1F3F6]"
           >
-            AI活用教科書
+            {/* Minimal pixel-square emblem (no emojis) */}
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 8 8"
+              fill="none"
+              shapeRendering="crispEdges"
+              aria-hidden="true"
+              className="shrink-0"
+            >
+              <rect x="0" y="0" width="8" height="8" fill="#1A1D24" className="dark:fill-[#7EA6D6]" />
+              <rect x="1" y="1" width="6" height="6" fill="#223A5E" className="dark:fill-[#1A1E29]" />
+              <rect x="2" y="2" width="2" height="2" fill="#FBFBF9" />
+              <rect x="4" y="4" width="2" height="2" fill="#5EC295" />
+            </svg>
+            <span className="font-pixel text-[16px] font-bold tracking-wider sm:text-[18px]">
+              AI活用教科書
+            </span>
           </button>
 
           <nav aria-label="主要メニュー" className="flex items-center gap-3 sm:gap-6">
@@ -107,8 +124,8 @@ export default function App() {
               onClick={() => navigateTo('#/')}
               className={`min-h-[44px] text-[13px] font-bold whitespace-nowrap shrink-0 transition-colors sm:text-[13.5px] ${
                 route.view === 'home'
-                  ? 'text-[#1E3A5F] underline underline-offset-4 dark:text-[#9EC1EC]'
-                  : 'text-[#4A5162] hover:text-[#171923] dark:text-[#A3AEC2] dark:hover:text-white'
+                  ? 'text-[#223A5E] underline decoration-2 underline-offset-4 dark:text-[#9EC1EC]'
+                  : 'text-[#4A5264] hover:text-[#1A1D24] dark:text-[#A2AEC4] dark:hover:text-white'
               }`}
             >
               ホーム
@@ -118,8 +135,8 @@ export default function App() {
               onClick={() => navigateTo('#/lessons')}
               className={`min-h-[44px] text-[13px] font-bold whitespace-nowrap shrink-0 transition-colors sm:text-[13.5px] ${
                 route.view === 'curriculum'
-                  ? 'text-[#1E3A5F] underline underline-offset-4 dark:text-[#9EC1EC]'
-                  : 'text-[#4A5162] hover:text-[#171923] dark:text-[#A3AEC2] dark:hover:text-white'
+                  ? 'text-[#223A5E] underline decoration-2 underline-offset-4 dark:text-[#9EC1EC]'
+                  : 'text-[#4A5264] hover:text-[#1A1D24] dark:text-[#A2AEC4] dark:hover:text-white'
               }`}
             >
               全20回
@@ -129,12 +146,12 @@ export default function App() {
               onClick={() => navigateTo('#/assets')}
               className={`min-h-[44px] text-[13px] font-bold whitespace-nowrap shrink-0 transition-colors sm:text-[13.5px] ${
                 route.view === 'assets'
-                  ? 'text-[#1E3A5F] underline underline-offset-4 dark:text-[#9EC1EC]'
-                  : 'text-[#4A5162] hover:text-[#171923] dark:text-[#A3AEC2] dark:hover:text-white'
+                  ? 'text-[#223A5E] underline decoration-2 underline-offset-4 dark:text-[#9EC1EC]'
+                  : 'text-[#4A5264] hover:text-[#1A1D24] dark:text-[#A2AEC4] dark:hover:text-white'
               }`}
             >
               資産
-              <span className="ml-0.5 font-mono text-[11.5px] tabular-nums opacity-80">
+              <span className="ml-0.5 font-mono text-[11.5px] tabular-nums opacity-85">
                 ({assetLessonIds.length})
               </span>
             </button>
@@ -144,7 +161,7 @@ export default function App() {
             type="button"
             onClick={toggleTheme}
             aria-label={effectiveTheme === 'dark' ? 'ライトモードへ切替' : 'ダークモードへ切替'}
-            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#E2E0D8] bg-white text-[#171923] transition-colors hover:border-[#1E3A5F] dark:border-[#2A3142] dark:bg-[#181C26] dark:text-[#F1F3F7] dark:hover:border-[#7FA7D9]"
+            className="pixel-btn inline-flex h-9 w-9 shrink-0 items-center justify-center bg-white text-[#1A1D24] hover:bg-[#F4F3EE] dark:bg-[#1A1E29] dark:text-[#F1F3F6]"
           >
             {effectiveTheme === 'dark' ? (
               <Sun className="h-4 w-4" aria-hidden="true" />

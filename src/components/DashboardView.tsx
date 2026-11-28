@@ -1,6 +1,7 @@
 import { ArrowRight, Bookmark, List } from 'lucide-react';
 import { getLessonById, getLevelInfo, LEVELS, TOTAL_LESSONS } from '../data/lessons';
 import { StepIndicator } from './StepIndicator';
+import { SumisuMascot } from './SumisuMascot';
 
 interface DashboardViewProps {
   completedLessons: Record<number, string>;
@@ -44,7 +45,7 @@ export function DashboardView({
 
   return (
     <div className="mx-auto flex h-[calc(100dvh-3rem)] max-w-5xl flex-col justify-between overflow-y-auto px-4 py-3 sm:h-[calc(100dvh-3.5rem)] sm:px-6 sm:py-5">
-      {/* Step indicator */}
+      {/* Step indicator: STEP 1/3 */}
       <StepIndicator
         current={1}
         label="今日のレッスンを開く"
@@ -53,46 +54,51 @@ export function DashboardView({
 
       {/* Main 1-screen content: vertical stack on mobile, balanced 2-column on desktop */}
       <div className="my-auto flex min-h-0 flex-col gap-3 py-2 lg:grid lg:grid-cols-[1.15fr_0.85fr] lg:items-stretch lg:gap-6">
-        {/* Topmost / Left Focal Anchor: つづきからはじめる */}
+        {/* Topmost / Left Focal Anchor: つづきからはじめる + すみす */}
         <section
           aria-label="つづきからはじめる"
-          className="flex flex-col justify-between rounded-2xl border border-[#1E3A5F]/20 bg-[#1E3A5F] p-4 text-white sm:p-6 dark:border-[#39557D] dark:bg-[#1B2D47]"
+          className="pixel-box flex flex-col justify-between bg-[#223A5E] p-4 text-white sm:p-6 dark:bg-[#1B2D47]"
         >
           <div>
-            <div className="flex items-baseline justify-between gap-2 text-[12px] font-medium text-white/80">
-              <span>
-                {completedCount === 0
-                  ? 'つづきからはじめる（初回）'
-                  : resumeLesson
-                    ? 'つづきからはじめる'
-                    : '全20回を修了しました'}
-              </span>
-              {resumeLesson && resumeLevel && (
-                <span className="font-mono tabular-nums text-white/85">
-                  {resumeLevel.label} · 第{resumeLesson.id}回 · 約{resumeLesson.durationMinutes}分
-                </span>
-              )}
+            <div className="flex items-start justify-between gap-3">
+              <div className="min-w-0 flex-1">
+                <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 text-[11.5px] font-bold text-white/85">
+                  <span>
+                    {completedCount === 0
+                      ? 'つづきからはじめる（初回）'
+                      : resumeLesson
+                        ? 'つづきからはじめる'
+                        : '全20回を修了しました'}
+                  </span>
+                  {resumeLesson && resumeLevel && (
+                    <span className="font-mono tabular-nums text-white/90">
+                      · {resumeLevel.label} 第{resumeLesson.id}回 · 約{resumeLesson.durationMinutes}分
+                    </span>
+                  )}
+                </div>
+
+                {resumeLesson ? (
+                  <h1 className="font-pixel headline-balance mt-1.5 text-[18px] font-bold leading-snug text-white sm:text-[22px]">
+                    {resumeLesson.title}
+                  </h1>
+                ) : (
+                  <h1 className="font-pixel headline-balance mt-1.5 text-[18px] font-bold leading-snug text-white sm:text-[22px]">
+                    学んだ型を使って自分の作品を作ろう
+                  </h1>
+                )}
+              </div>
+
+              {/* Pixel mascot "すみす" tucked neatly in a crisp frame */}
+              <div className="shrink-0 border-2 border-[#1A1D24] bg-[#FBFBF9] p-1 dark:border-[#7EA6D6] dark:bg-[#12151C]">
+                <SumisuMascot pose="working" size={48} />
+              </div>
             </div>
 
-            {resumeLesson ? (
-              <>
-                <h1 className="headline-balance mt-1.5 text-[18px] font-bold leading-snug text-white sm:text-[22px]">
-                  {resumeLesson.title}
-                </h1>
-                <p className="mt-1.5 line-clamp-2 text-[13px] leading-relaxed text-white/85 sm:text-[14px]">
-                  {resumeLesson.goal}
-                </p>
-              </>
-            ) : (
-              <>
-                <h1 className="headline-balance mt-1.5 text-[18px] font-bold leading-snug text-white sm:text-[22px]">
-                  学んだ型を使って自分の作品を作ろう
-                </h1>
-                <p className="mt-1.5 line-clamp-2 text-[13px] leading-relaxed text-white/85 sm:text-[14px]">
-                  全20回の図解と依頼文テンプレートは、いつでも見返してコピーできます。
-                </p>
-              </>
-            )}
+            <p className="mt-2 line-clamp-2 text-[12.5px] leading-relaxed text-white/90 sm:text-[13.5px]">
+              {resumeLesson
+                ? resumeLesson.goal
+                : '全20回の図解と依頼文テンプレートは、いつでも見返してコピーできます。'}
+            </p>
           </div>
 
           <div className="mt-3.5 sm:mt-5">
@@ -100,7 +106,7 @@ export function DashboardView({
               <button
                 type="button"
                 onClick={() => onOpenLesson(resumeLesson.id)}
-                className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-white px-4 py-2.5 text-[14.5px] font-bold text-[#1E3A5F] transition-colors hover:bg-[#F2F4F8] active:scale-[0.99] dark:bg-[#EBF2FB] dark:text-[#14253D]"
+                className="pixel-btn inline-flex min-h-[46px] w-full items-center justify-center gap-2 bg-white px-4 py-2.5 text-[14.5px] font-bold text-[#1A1D24] hover:bg-[#F4F3EE] dark:bg-[#EBF2FB] dark:text-[#14253D]"
               >
                 <span>
                   {completedCount === 0
@@ -113,7 +119,7 @@ export function DashboardView({
               <button
                 type="button"
                 onClick={onOpenAssets}
-                className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-white px-4 py-2.5 text-[14.5px] font-bold text-[#1E3A5F] transition-colors hover:bg-[#F2F4F8]"
+                className="pixel-btn inline-flex min-h-[46px] w-full items-center justify-center gap-2 bg-white px-4 py-2.5 text-[14.5px] font-bold text-[#1A1D24] hover:bg-[#F4F3EE]"
               >
                 <span>たまった資産をひらく</span>
                 <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -127,34 +133,36 @@ export function DashboardView({
           {/* Concise Progress Card: count + bar + remaining + 3 compact milestones */}
           <section
             aria-label="全体の進捗"
-            className="rounded-2xl border border-[#E2E0D8] bg-white p-3.5 sm:p-4 dark:border-[#2A3142] dark:bg-[#181C26]"
+            className="pixel-box-sm bg-white p-3.5 sm:p-4 dark:bg-[#1A1E29]"
           >
             <div className="flex items-baseline justify-between gap-2">
-              <span className="text-[13.5px] font-bold text-[#171923] dark:text-[#F1F3F7]">
+              <span className="font-pixel text-[14px] font-bold text-[#1A1D24] dark:text-[#F1F3F6]">
                 全体の進捗
               </span>
-              <span className="font-mono text-[13px] font-bold tabular-nums text-[#1E3A5F] dark:text-[#9EC1EC]">
+              <span className="font-mono text-[13px] font-bold tabular-nums text-[#223A5E] dark:text-[#9EC1EC]">
                 {progressSummary}
-                <span className="ml-1 text-[11.5px] font-normal text-[#555D70] dark:text-[#9CA8BE]">
+                <span className="ml-1 text-[11.5px] font-normal text-[#4A5264] dark:text-[#A2AEC4]">
                   ({completedCount}/{TOTAL_LESSONS})
                 </span>
               </span>
             </div>
             <div
-              className="mt-1.5 h-2.5 w-full overflow-hidden rounded-md bg-[#EAE8E0] dark:bg-[#252C3D]"
+              className="mt-1.5 h-3 w-full border border-[#1A1D24]/45 bg-[#F2F1EC] dark:border-[#4B556A] dark:bg-[#12151C]"
               role="progressbar"
               aria-valuenow={completedCount}
               aria-valuemin={0}
               aria-valuemax={TOTAL_LESSONS}
             >
               <div
-                className="h-full rounded-md bg-[#1E3A5F] transition-all duration-300 dark:bg-[#7FA7D9]"
+                className="h-full bg-[#223A5E] transition-all duration-300 dark:bg-[#7EA6D6]"
                 style={{ width: `${overallPercent}%` }}
               />
             </div>
 
-            {/* 3 Milestones in a single compact row (label+number same line, full-width bar underneath) */}
-            <div className="mt-3 grid grid-cols-3 gap-2.5 border-t border-[#EEECE5] pt-2.5 dark:border-[#242B3B]">
+            <div className="pixel-divider my-2.5" aria-hidden="true" />
+
+            {/* 3 Milestones in a single compact row */}
+            <div className="grid grid-cols-3 gap-2.5">
               {LEVELS.map((lvl) => {
                 const done = lvl.lessonIds.filter((id) => Boolean(completedLessons[id])).length;
                 const total = lvl.lessonIds.length;
@@ -162,19 +170,19 @@ export function DashboardView({
                 return (
                   <div key={lvl.id} className="min-w-0 space-y-1">
                     <div className="flex items-baseline justify-between gap-1">
-                      <span className="truncate text-[12px] font-bold text-[#171923] dark:text-[#ECEFF5]">
+                      <span className="truncate text-[12px] font-bold text-[#1A1D24] dark:text-[#ECEFF5]">
                         {lvl.label}
                       </span>
-                      <span className="shrink-0 font-mono text-[11.5px] font-semibold tabular-nums text-[#1E3A5F] dark:text-[#9EC1EC]">
+                      <span className="shrink-0 font-mono text-[11.5px] font-bold tabular-nums text-[#223A5E] dark:text-[#9EC1EC]">
                         {done}/{total}
                       </span>
                     </div>
-                    <div className="h-1.5 w-full overflow-hidden rounded bg-[#EAE8E0] dark:bg-[#252C3D]">
+                    <div className="h-2 w-full border border-[#1A1D24]/35 bg-[#F2F1EC] dark:border-[#4B556A] dark:bg-[#12151C]">
                       <div
-                        className={`h-full rounded transition-all duration-300 ${
+                        className={`h-full transition-all duration-300 ${
                           done === total
-                            ? 'bg-[#1E6B4B] dark:bg-[#4DB085]'
-                            : 'bg-[#1E3A5F]/80 dark:bg-[#7FA7D9]'
+                            ? 'bg-[#1D6B4B] dark:bg-[#5EC295]'
+                            : 'bg-[#223A5E] dark:bg-[#7EA6D6]'
                         }`}
                         style={{ width: `${pct}%` }}
                       />
@@ -188,27 +196,27 @@ export function DashboardView({
           {/* Compact Weekly Rhythm Card */}
           <section
             aria-label="今週の目標"
-            className="rounded-2xl border border-[#E2E0D8] bg-white p-3.5 sm:p-4 dark:border-[#2A3142] dark:bg-[#181C26]"
+            className="pixel-box-sm bg-white p-3.5 sm:p-4 dark:bg-[#1A1E29]"
           >
             <div className="flex items-baseline justify-between gap-2">
-              <span className="text-[13.5px] font-bold text-[#171923] dark:text-[#F1F3F7]">
+              <span className="font-pixel text-[14px] font-bold text-[#1A1D24] dark:text-[#F1F3F6]">
                 今週の目標：週{weeklyGoal}回
               </span>
-              <span className="shrink-0 font-mono text-[12.5px] font-bold tabular-nums text-[#1E6B4B] dark:text-[#66C79A]">
+              <span className="shrink-0 font-mono text-[12.5px] font-bold tabular-nums text-[#1D6B4B] dark:text-[#5EC295]">
                 {weeklyRemaining === 0
                   ? `達成 (${weeklyCompletedCount}/${weeklyGoal})`
                   : `あと${weeklyRemaining}回`}
               </span>
             </div>
-            <div className="mt-1.5 h-2 w-full overflow-hidden rounded-md bg-[#EAE8E0] dark:bg-[#252C3D]">
+            <div className="mt-1.5 h-2.5 w-full border border-[#1A1D24]/45 bg-[#F2F1EC] dark:border-[#4B556A] dark:bg-[#12151C]">
               <div
-                className="h-full rounded-md bg-[#1E6B4B] transition-all duration-300 dark:bg-[#4DB085]"
+                className="h-full bg-[#1D6B4B] transition-all duration-300 dark:bg-[#5EC295]"
                 style={{ width: `${weeklyPercent}%` }}
               />
             </div>
 
             <div
-              className="mt-2.5 grid grid-cols-4 gap-1 rounded-lg bg-[#F2F1EC] p-0.5 dark:bg-[#121620]"
+              className="mt-2.5 grid grid-cols-4 gap-1 border border-[#1A1D24]/35 bg-[#F4F3EE] p-1 dark:border-[#3F485C] dark:bg-[#12151C]"
               role="group"
               aria-label="週の目標回数を選ぶ"
             >
@@ -219,10 +227,10 @@ export function DashboardView({
                     key={goal}
                     type="button"
                     onClick={() => onSetWeeklyGoal(goal)}
-                    className={`min-h-[36px] rounded-md text-[12px] font-bold whitespace-nowrap transition-colors ${
+                    className={`min-h-[34px] text-[12px] font-bold whitespace-nowrap transition-colors ${
                       active
-                        ? 'bg-white text-[#1E3A5F] shadow-xs dark:bg-[#232B3D] dark:text-[#EBF2FB]'
-                        : 'text-[#555D70] hover:text-[#171923] dark:text-[#9CA8BE] dark:hover:text-white'
+                        ? 'border border-[#1A1D24] bg-[#223A5E] text-white dark:border-[#7EA6D6] dark:bg-[#2C4E7E] dark:text-white'
+                        : 'text-[#4A5264] hover:text-[#1A1D24] dark:text-[#A2AEC4] dark:hover:text-white'
                     }`}
                   >
                     週{goal}回
@@ -239,19 +247,19 @@ export function DashboardView({
         <button
           type="button"
           onClick={onOpenCurriculum}
-          className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-[#D5D2C7] bg-white px-3 text-[13.5px] font-bold text-[#171923] transition-colors hover:border-[#1E3A5F] dark:border-[#2A3142] dark:bg-[#181C26] dark:text-[#ECEFF5] dark:hover:border-[#7FA7D9]"
+          className="pixel-btn inline-flex min-h-[46px] items-center justify-center gap-2 bg-white px-3 text-[13.5px] font-bold text-[#1A1D24] hover:bg-[#F4F3EE] dark:bg-[#1A1E29] dark:text-[#ECEFF5] dark:hover:bg-[#232837]"
         >
-          <List className="h-4 w-4 shrink-0 text-[#1E3A5F] dark:text-[#7FA7D9]" aria-hidden="true" />
+          <List className="h-4 w-4 shrink-0 text-[#223A5E] dark:text-[#7EA6D6]" aria-hidden="true" />
           <span className="truncate">全20回から選ぶ</span>
         </button>
 
         <button
           type="button"
           onClick={onOpenAssets}
-          className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-[#D5D2C7] bg-white px-3 text-[13.5px] font-bold text-[#171923] transition-colors hover:border-[#1E3A5F] dark:border-[#2A3142] dark:bg-[#181C26] dark:text-[#ECEFF5] dark:hover:border-[#7FA7D9]"
+          className="pixel-btn inline-flex min-h-[46px] items-center justify-center gap-2 bg-white px-3 text-[13.5px] font-bold text-[#1A1D24] hover:bg-[#F4F3EE] dark:bg-[#1A1E29] dark:text-[#ECEFF5] dark:hover:bg-[#232837]"
         >
           <Bookmark
-            className="h-4 w-4 shrink-0 text-[#1E3A5F] dark:text-[#7FA7D9]"
+            className="h-4 w-4 shrink-0 text-[#223A5E] dark:text-[#7EA6D6]"
             aria-hidden="true"
           />
           <span className="truncate">たまった資産 ({assetLessonIds.length})</span>

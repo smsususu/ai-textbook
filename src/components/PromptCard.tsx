@@ -41,25 +41,31 @@ export function PromptCard({
   const isInAssets = isCompleted || isManuallySaved;
 
   return (
-    <div className="rounded-2xl border border-[#C7D2E2] bg-white p-4 dark:border-[#32435D] dark:bg-[#181C26]">
-      <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h3 className="text-[15px] font-bold text-[#171923] dark:text-[#F1F3F7]">
-          {template.title}
-        </h3>
-      </div>
-      <p className="mt-1 text-[13px] text-[#4A5162] dark:text-[#A3AEC2]">
+    <div className="pixel-box-sm bg-white p-4 dark:bg-[#1A1E29]">
+      <h3 className="font-pixel text-[15.5px] font-bold text-[#1A1D24] dark:text-[#F1F3F6]">
+        {template.title}
+      </h3>
+      <p className="mt-1 text-[13px] text-[#4A5264] dark:text-[#A2AEC4]">
         使う場面：{template.scene}
       </p>
 
-      <pre className="mt-3 overflow-x-auto rounded-xl border border-[#E2E0D8] bg-[#FAF9F6] p-3.5 font-sans text-[13.5px] leading-relaxed whitespace-pre-wrap break-words text-[#171923] dark:border-[#2A3142] dark:bg-[#11151F] dark:text-[#ECEFF5]">
+      <pre className="mt-3 overflow-x-auto border-[1.5px] border-[#1A1D24]/45 bg-[#FBFBF9] p-3.5 font-sans text-[13.5px] leading-relaxed whitespace-pre-wrap break-words text-[#1A1D24] dark:border-[#4B556A] dark:bg-[#12151C] dark:text-[#ECEFF5]">
         {template.body}
       </pre>
 
-      <div className="mt-3.5 flex flex-col gap-2 sm:flex-row">
+      {/* Concrete fill-in example so blanks are immediately usable */}
+      <div className="mt-2.5 border-[1.5px] border-dashed border-[#223A5E]/55 bg-[#EEF3F9]/75 px-3.5 py-2.5 text-[12.5px] leading-relaxed text-[#252A36] dark:border-[#5377A6] dark:bg-[#162031] dark:text-[#D5E1F2]">
+        <div className="font-bold text-[#223A5E] dark:text-[#9EC1EC]">
+          空欄の記入例（そのまま書き換えて使えます）
+        </div>
+        <p className="mt-0.5">{template.fillExample}</p>
+      </div>
+
+      <div className="mt-3.5 flex flex-col gap-2.5 sm:flex-row">
         <button
           type="button"
           onClick={handleCopy}
-          className="inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-xl bg-[#1E3A5F] px-4 py-2.5 text-[14px] font-bold text-white transition-colors hover:bg-[#152A45] active:scale-[0.99] dark:bg-[#2E5485] dark:hover:bg-[#38659F]"
+          className="pixel-btn inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 bg-[#223A5E] px-4 py-2.5 text-[14px] font-bold text-white hover:bg-[#192B47] dark:bg-[#2C4E7E] dark:hover:bg-[#36609B]"
         >
           {copied ? (
             <>
@@ -78,10 +84,10 @@ export function PromptCard({
           type="button"
           onClick={onToggleSave}
           disabled={isCompleted && !isManuallySaved}
-          className={`inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border px-4 py-2.5 text-[13.5px] font-bold transition-colors ${
+          className={`pixel-btn inline-flex min-h-[48px] items-center justify-center gap-2 px-4 py-2.5 text-[13.5px] font-bold ${
             isInAssets
-              ? 'border-[#1E6B4B] bg-[#EDF6F1] text-[#144D36] dark:border-[#4DB085] dark:bg-[#132920] dark:text-[#A9E0C5]'
-              : 'border-[#D2CFC4] bg-[#FAF9F6] text-[#171923] hover:border-[#1E3A5F] dark:border-[#323B50] dark:bg-[#131722] dark:text-[#ECEFF5]'
+              ? 'bg-[#ECF6F1] text-[#144732] dark:bg-[#132920] dark:text-[#B4E8CE]'
+              : 'bg-white text-[#1A1D24] hover:bg-[#F4F3EE] dark:bg-[#141822] dark:text-[#ECEFF5]'
           }`}
           title={
             isCompleted && !isManuallySaved
